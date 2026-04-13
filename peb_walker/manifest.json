@@ -1,0 +1,22 @@
+{
+    "name": "peb_walker",
+    "version": "1.0.0",
+    "author": "PyNet Team",
+    "category": "Enumeration",
+    "description": "List loaded modules via PEB walking",
+    "help": "Enumerates all loaded DLLs by walking the PEB InMemoryOrderModuleList.\nDisplays module name and base address for each loaded module.\n\nUsage:\n  bof peb_walker <agent>",
+    "entry_point": "go",
+    "timeout": 30,
+    "supported_arch": ["x64"],
+    "supported_os": ["windows"],
+    "arguments": [],
+    "files": {
+        "x64": "peb_walker.x64.o"
+    },
+    "opsec": {
+        "disk_activity": false,
+        "network_activity": false,
+        "process_creation": false,
+        "notes": "Direct PEB access - no API calls. Very low detection risk."
+    }
+}
